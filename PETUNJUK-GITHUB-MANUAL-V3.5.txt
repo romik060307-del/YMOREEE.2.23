@@ -1,0 +1,35 @@
+YMOR V3.5 - CARA UPLOAD MANUAL KE GITHUB
+
+Isi paket:
+- Ymor-Android-Project.zip : seluruh source Android YMOR V3.5 dalam satu ZIP.
+- build-apk.yml : isi workflow GitHub Actions (salinan juga ada di .github/workflows/).
+- .github/workflows/build-apk.yml : file workflow dengan jalur yang benar.
+
+LANGKAH 1 - MEMASANG WORKFLOW (CUKUP SEKALI, KECUALI FILE LAMA PERLU DIGANTI)
+1. Buka repository YMOR di GitHub.
+2. Pilih Add file > Create new file.
+3. Pada nama file, ketik persis: .github/workflows/build-apk.yml
+4. Di komputer, buka file build-apk.yml dari paket ini memakai Notepad.
+5. Salin seluruh isinya, tempel ke editor GitHub, lalu Commit changes.
+6. Jika workflow itu sudah ada dan benar, jangan buat file kedua. Cukup pertahankan yang lama.
+
+LANGKAH 2 - MENGGANTI SOURCE
+1. Buka halaman utama repository.
+2. Hapus file source ZIP lama bernama Ymor-Android-Project.zip, lalu Commit changes.
+3. Pilih Add file > Upload files.
+4. Pilih file Ymor-Android-Project.zip dari paket V3.5 ini.
+5. Commit changes.
+6. Jangan upload paket luar YMOR-GITHUB-MANUAL-V3.5.zip ke repository. Upload hanya ZIP source di dalamnya.
+
+LANGKAH 3 - MEMBANGUN APK
+1. Buka tab Actions.
+2. Pilih workflow Build Ymor APK.
+3. Tekan Run workflow bila belum mulai otomatis.
+4. Jika berhasil, buka hasil workflow dan unduh artifact Ymor-Android-APK.
+5. Di dalam artifact, ambil Ymor.apk.
+
+CATATAN
+- File ZIP source memuat folder Ymor/ di tingkat teratas; workflow akan membongkarnya otomatis.
+- Jangan biarkan source ZIP lama dan baru berada bersamaan di root repository. Hapus yang lama terlebih dahulu agar workflow tidak mengambil versi yang salah.
+- Proyek ini belum berhasil saya kompilasi di lingkungan lokal karena unduhan Gradle ke services.gradle.org tidak tersambung. Jalankan workflow GitHub untuk verifikasi kompilasi.
+- Jika pemasangan APK gagal karena penyimpanan HP penuh, kosongkan ruang terlebih dahulu. Jangan hapus data aplikasi atau musik penting.
